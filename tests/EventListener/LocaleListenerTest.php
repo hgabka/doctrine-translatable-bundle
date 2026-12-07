@@ -10,6 +10,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 
+/**
+ * @coversNothing
+ */
 class LocaleListenerTest extends TestCase
 {
     public function testRequestLocaleIsPassedToTranslatableListener(): void

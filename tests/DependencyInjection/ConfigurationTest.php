@@ -7,13 +7,11 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Exception\InvalidTypeException;
 use Symfony\Component\Config\Definition\Processor;
 
+/**
+ * @coversNothing
+ */
 class ConfigurationTest extends TestCase
 {
-    private function process(array $configs): array
-    {
-        return (new Processor())->processConfiguration(new Configuration(), $configs);
-    }
-
     public function testFallbackLocaleDefaultsToEnglish(): void
     {
         $this->assertSame(['fallback_locale' => 'en'], $this->process([]));
@@ -35,5 +33,10 @@ class ConfigurationTest extends TestCase
     {
         $this->expectException(InvalidTypeException::class);
         $this->process([['fallback_locale' => ['hu']]]);
+    }
+
+    private function process(array $configs): array
+    {
+        return (new Processor())->processConfiguration(new Configuration(), $configs);
     }
 }

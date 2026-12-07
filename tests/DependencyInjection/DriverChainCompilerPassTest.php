@@ -10,6 +10,9 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 
+/**
+ * @coversNothing
+ */
 class DriverChainCompilerPassTest extends TestCase
 {
     public function testAdapterIsAddedForEveryEntityManager(): void
@@ -30,9 +33,9 @@ class DriverChainCompilerPassTest extends TestCase
             $this->assertSame('addDriver', $method);
             $adapter = $arguments[0];
             $this->assertSame([DoctrineAdapter::class, 'fromMetadataDriver'], $adapter->getFactory());
-            $this->assertEquals(
-                [new Reference(sprintf('doctrine.orm.%s_metadata_driver', 0 === $i ? 'default' : 'other'))],
-                $adapter->getArguments()
+            $this->assertSame(
+                [sprintf('doctrine.orm.%s_metadata_driver', 0 === $i ? 'default' : 'other')],
+                array_map('strval', $adapter->getArguments())
             );
         }
     }

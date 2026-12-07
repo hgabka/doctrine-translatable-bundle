@@ -11,17 +11,11 @@ use Metadata\MetadataFactory;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+/**
+ * @coversNothing
+ */
 class ExtensionTest extends TestCase
 {
-    private function container(array $config = [], array $bundles = []): ContainerBuilder
-    {
-        $container = new ContainerBuilder();
-        $container->setParameter('kernel.bundles', $bundles);
-        (new HgabkaDoctrineTranslatableExtension())->load([$config], $container);
-
-        return $container;
-    }
-
     public function testServicesAreRegistered(): void
     {
         $container = $this->container();
@@ -57,5 +51,14 @@ class ExtensionTest extends TestCase
         $container = $this->container();
 
         $this->assertFalse($container->hasDefinition('hgabka_doctrine_translatable.sonata.filter'));
+    }
+
+    private function container(array $config = [], array $bundles = []): ContainerBuilder
+    {
+        $container = new ContainerBuilder();
+        $container->setParameter('kernel.bundles', $bundles);
+        (new HgabkaDoctrineTranslatableExtension())->load([$config], $container);
+
+        return $container;
     }
 }

@@ -10,12 +10,16 @@ use Hgabka\Doctrine\Translatable\Mapping\Driver\AttributeDriver;
 use Hgabka\Doctrine\TranslatableBundle\Filter\TranslatableFilter;
 use Hgabka\Doctrine\TranslatableBundle\Tests\Fixtures\Article;
 use Metadata\MetadataFactory;
+use OutOfRangeException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Sonata\AdminBundle\Filter\Model\FilterData;
 use Sonata\AdminBundle\Form\Type\Operator\StringOperatorType;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 
+/**
+ * @coversNothing
+ */
 class TranslatableFilterTest extends TestCase
 {
     private TranslatableListener $listener;
@@ -29,31 +33,6 @@ class TranslatableFilterTest extends TestCase
         $this->filter = new TranslatableFilter($this->listener);
         $this->filter->initialize('title', ['field_name' => 'title']);
         $this->filter->setCondition(TranslatableFilter::CONDITION_AND);
-    }
-
-    private function query(): ProxyQuery
-    {
-        $em = $this->createStub(EntityManagerInterface::class);
-        $em->method('getExpressionBuilder')->willReturn(new Expr());
-        $builder = new QueryBuilder($em);
-        $builder->select('o')->from(Article::class, 'o');
-
-        return new ProxyQuery($builder);
-    }
-
-    private function dql(ProxyQuery $query): string
-    {
-        return $query->getQueryBuilder()->getDQL();
-    }
-
-    private function parameters(ProxyQuery $query): array
-    {
-        $parameters = [];
-        foreach ($query->getQueryBuilder()->getParameters() as $parameter) {
-            $parameters[$parameter->getName()] = $parameter->getValue();
-        }
-
-        return $parameters;
     }
 
     public function testDefaultOptions(): void
@@ -144,7 +123,32 @@ class TranslatableFilterTest extends TestCase
 
     public function testUnsupportedOperatorsAreRejected(): void
     {
-        $this->expectException(\OutOfRangeException::class);
+        $this->expectException(OutOfRangeException::class);
         $this->filter->apply($this->query(), FilterData::fromArray(['value' => 'abc', 'type' => 999]));
+    }
+
+    private function query(): ProxyQuery
+    {
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('getExpressionBuilder')->willReturn(new Expr());
+        $builder = new QueryBuilder($em);
+        $builder->select('o')->from(Article::class, 'o');
+
+        return new ProxyQuery($builder);
+    }
+
+    private function dql(ProxyQuery $query): string
+    {
+        return $query->getQueryBuilder()->getDQL();
+    }
+
+    private function parameters(ProxyQuery $query): array
+    {
+        $parameters = [];
+        foreach ($query->getQueryBuilder()->getParameters() as $parameter) {
+            $parameters[$parameter->getName()] = $parameter->getValue();
+        }
+
+        return $parameters;
     }
 }

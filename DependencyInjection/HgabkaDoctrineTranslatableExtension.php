@@ -35,7 +35,7 @@ class HgabkaDoctrineTranslatableExtension extends Extension
     /**
      * Load the Sonata configuration, if Sonata is installed
      *
-     * @param ContainerBuilder     $container
+     * @param ContainerBuilder      $container
      * @param Loader\YamlFileLoader $loader
      */
     private function loadSonata(ContainerBuilder $container, Loader\YamlFileLoader $loader): void

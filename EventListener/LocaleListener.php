@@ -25,7 +25,7 @@ class LocaleListener
      *
      * @return void
      */
-    public function __invoke(RequestEvent $event)
+    public function __invoke(RequestEvent $event): void
     {
         $this->translatableListener->setCurrentLocale($event->getRequest()->getLocale());
     }

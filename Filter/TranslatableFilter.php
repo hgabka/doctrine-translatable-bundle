@@ -4,6 +4,7 @@ namespace Hgabka\Doctrine\TranslatableBundle\Filter;
 
 use Doctrine\ORM\Query\Expr;
 use Hgabka\Doctrine\Translatable\EventListener\TranslatableListener;
+use OutOfRangeException;
 use Sonata\AdminBundle\Filter\Model\FilterData;
 use Sonata\AdminBundle\Form\Type\Filter\ChoiceType;
 use Sonata\AdminBundle\Form\Type\Operator\StringOperatorType;
@@ -174,7 +175,7 @@ class TranslatableFilter extends Filter
     private function getOperator(int $type): string
     {
         if (!isset(self::CHOICES[$type])) {
-            throw new \OutOfRangeException(sprintf('The type "%s" is not supported, allowed one are "%s".', $type, implode('", "', array_keys(self::CHOICES))));
+            throw new OutOfRangeException(sprintf('The type "%s" is not supported, allowed one are "%s".', $type, implode('", "', array_keys(self::CHOICES))));
         }
 
         return self::CHOICES[$type];

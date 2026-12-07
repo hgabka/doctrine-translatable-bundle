@@ -7,6 +7,9 @@ use Hgabka\Doctrine\TranslatableBundle\HgabkaDoctrineTranslatableBundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+/**
+ * @coversNothing
+ */
 class HgabkaDoctrineTranslatableBundleTest extends TestCase
 {
     public function testBuildRegistersDriverChainPass(): void
