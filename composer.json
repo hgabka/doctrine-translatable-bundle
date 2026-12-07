@@ -71,6 +71,7 @@
         }
     ],
     "require": {
+        "php": "^8.4",
         "doctrine/collections": "^2.0",
         "doctrine/common": "^3.0",
         "doctrine/inflector": "^2.0",
