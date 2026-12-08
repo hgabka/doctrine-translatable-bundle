@@ -68,6 +68,17 @@ class TranslatableFilterTest extends TestCase
         $this->assertSame(['hu', '%news%'], array_values($this->parameters($query)));
     }
 
+    public function testTheTrimOptionIsRespected(): void
+    {
+        $this->filter->initialize('title', ['field_name' => 'title', 'trim' => TranslatableFilter::TRIM_LEFT]);
+        $query = $this->query();
+
+        $this->filter->apply($query, FilterData::fromArray(['value' => '  news  ', 'type' => StringOperatorType::TYPE_EQUAL]));
+
+        // the option was dead code, the value was always trimmed on both sides
+        $this->assertSame('news  ', array_values($this->parameters($query))[1]);
+    }
+
     public function testTheTypeDefaultsToContains(): void
     {
         $query = $this->query();

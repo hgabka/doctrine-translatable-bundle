@@ -19,12 +19,12 @@ use Sonata\DoctrineORMAdminBundle\Filter\StringFilter;
  */
 class TranslatableFilter extends Filter
 {
-    public const TRIM_NONE = 0;
-    public const TRIM_LEFT = 1;
-    public const TRIM_RIGHT = 2;
-    public const TRIM_BOTH = self::TRIM_LEFT | self::TRIM_RIGHT;
+    public const int TRIM_NONE = 0;
+    public const int TRIM_LEFT = 1;
+    public const int TRIM_RIGHT = 2;
+    public const int TRIM_BOTH = self::TRIM_LEFT | self::TRIM_RIGHT;
 
-    public const CHOICES = [
+    public const array CHOICES = [
         StringOperatorType::TYPE_CONTAINS => 'LIKE',
         StringOperatorType::TYPE_STARTS_WITH => 'LIKE',
         StringOperatorType::TYPE_ENDS_WITH => 'LIKE',
@@ -33,29 +33,8 @@ class TranslatableFilter extends Filter
         StringOperatorType::TYPE_NOT_EQUAL => '<>',
     ];
 
-    /**
-     * Filtering types do not make sense for searching by empty value.
-     */
-    private const MEANINGLESS_TYPES = [
-        StringOperatorType::TYPE_CONTAINS,
-        StringOperatorType::TYPE_STARTS_WITH,
-        StringOperatorType::TYPE_ENDS_WITH,
-        StringOperatorType::TYPE_NOT_CONTAINS,
-    ];
-
-    /**
-     * @var TranslatableListener
-     */
-    private $listener;
-
-    /**
-     * Constructor
-     *
-     * @param TranslatableListener $listener
-     */
-    public function __construct(TranslatableListener $listener)
+    public function __construct(private readonly TranslatableListener $listener)
     {
-        $this->listener = $listener;
     }
 
     /**
@@ -67,14 +46,14 @@ class TranslatableFilter extends Filter
             return;
         }
 
-        $value = trim((string) $data->getValue());
+        $value = $this->trim((string) $data->getValue());
 
         if ('' === $value) {
             return;
         }
 
-        $type = $data->getType() ?: StringOperatorType::TYPE_CONTAINS;
-        $operator = $this->getOperator((int) $type);
+        $type = (int) ($data->getType() ?: StringOperatorType::TYPE_CONTAINS);
+        $operator = $this->getOperator($type);
 
         $entities = $query->getRootEntities();
         $classMetadata = $this->listener->getTranslatableMetadata(current($entities));
@@ -101,18 +80,18 @@ class TranslatableFilter extends Filter
 
         $or->add(sprintf('%s.%s %s :%s', 'trans', $field, $operator, $parameterName));
 
-        if (StringOperatorType::TYPE_NOT_CONTAINS === (int) $type) {
+        if (StringOperatorType::TYPE_NOT_CONTAINS === $type) {
             $or->add($query->expr()->isNull(sprintf('%s.%s', 'trans', $field)));
         }
 
         $this->applyWhere($query, $or);
 
-        $query->setParameter($parameterName, sprintf($this->getFormat((int) $type), $value));
+        $query->setParameter($parameterName, sprintf($this->getFormat($type), $value));
     }
 
     public function isSearchEnabled(): bool
     {
-        return $this->getOption('global_search');
+        return (bool) $this->getOption('global_search');
     }
 
     public function getDefaultOptions(): array
@@ -135,14 +114,6 @@ class TranslatableFilter extends Filter
     }
 
     /**
-     * Does the query builder have a translation join
-     *
-     * @param ProxyQueryInterface $queryBuilder
-     * @param mixed               $alias
-     *
-     * @return bool
-     */
-    /**
      * The sprintf() pattern wrapped around the searched value for the given operator type.
      */
     private function getFormat(int $type): string
@@ -155,6 +126,9 @@ class TranslatableFilter extends Filter
         };
     }
 
+    /**
+     * Does the query builder have a translation join
+     */
     private function hasJoin(ProxyQueryInterface $queryBuilder, string $alias): bool
     {
         $joins = $queryBuilder->getDQLPart('join');
