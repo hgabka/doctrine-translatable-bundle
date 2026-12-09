@@ -19,13 +19,7 @@ class Configuration implements ConfigurationInterface
     {
         $treeBuilder = new TreeBuilder('hgabka_doctrine_translatable');
 
-        if (method_exists($treeBuilder, 'getRootNode')) {
-            $rootNode = $treeBuilder->getRootNode();
-        } else {
-            $rootNode = $treeBuilder->root('hgabka_doctrine_translatable');
-        }
-
-        $rootNode
+        $treeBuilder->getRootNode()
             ->children()
                 ->scalarNode('fallback_locale')->defaultValue('en')->end()
             ->end();

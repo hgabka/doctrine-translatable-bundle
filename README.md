@@ -51,3 +51,8 @@ A `require-dev` tartalmazza a szükséges csomagokat, a hgabka bundle-ök repói
 composer install
 vendor/bin/phpunit
 ```
+
+## 8.9.4
+
+- Típusos driverek, metadata és filter. Javítások: az `XmlDriver` `referenced-column-name` alapértelmezése (`'id'`) egy string cast mögött halott volt; a `FileDriver` dinamikus property-t használt; a `TranslatableFilter` `trim` opcióját figyelmen kívül hagyta; halott `method_exists` ágak.
+- Minimum: `hgabka/doctrine-translatable` ^8.9.4.

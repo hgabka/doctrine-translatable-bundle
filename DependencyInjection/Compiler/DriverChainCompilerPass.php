@@ -2,6 +2,7 @@
 
 namespace Hgabka\Doctrine\TranslatableBundle\DependencyInjection\Compiler;
 
+use Hgabka\Doctrine\Translatable\Mapping\Driver\DoctrineAdapter;
 use Metadata\Driver\DriverChain;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -30,15 +31,7 @@ class DriverChainCompilerPass implements CompilerPassInterface
                 ]
             );
 
-            $class = 'Hgabka\\Doctrine\\Translatable\\Mapping\\Driver\\DoctrineAdapter';
-            $method = 'fromMetadataDriver';
-
-            if (method_exists($adapter, 'setFactory')) {
-                $adapter->setFactory([$class, $method]);
-            } else {
-                $adapter->setFactoryClass($class);
-                $adapter->setFactoryMethod($method);
-            }
+            $adapter->setFactory([DoctrineAdapter::class, 'fromMetadataDriver']);
 
             $driver->addMethodCall('addDriver', [$adapter]);
         }
