@@ -14,6 +14,7 @@ use OutOfRangeException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Sonata\AdminBundle\Filter\Model\FilterData;
+use Sonata\AdminBundle\Form\Type\Filter\FilterDataType;
 use Sonata\AdminBundle\Form\Type\Operator\StringOperatorType;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 
@@ -43,6 +44,16 @@ class TranslatableFilterTest extends TestCase
         $this->assertTrue($options['global_search']);
         $this->assertSame(TranslatableFilter::TRIM_LEFT | TranslatableFilter::TRIM_RIGHT, TranslatableFilter::TRIM_BOTH);
         $this->assertTrue($this->filter->isSearchEnabled());
+    }
+
+    public function testRenderSettingsUseTheFilterDataTypeWithTheStringOperators(): void
+    {
+        [$formType, $options] = $this->filter->getRenderSettings();
+
+        $this->assertSame(FilterDataType::class, $formType);
+        $this->assertSame(StringOperatorType::class, $options['operator_type']);
+        $this->assertArrayHasKey('field_type', $options);
+        $this->assertArrayHasKey('field_options', $options);
     }
 
     public function testNothingHappensWithoutAValue(): void

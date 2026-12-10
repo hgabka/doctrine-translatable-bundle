@@ -12,18 +12,14 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
  * @see EventSubscriberInterface
  */
 #[AsEventListener(priority: 10)]
-class LocaleListener
+readonly class LocaleListener
 {
-    public function __construct(private readonly TranslatableListener $translatableListener)
+    public function __construct(private TranslatableListener $translatableListener)
     {
     }
 
     /**
      * Set request locale
-     *
-     * @param RequestEvent $event
-     *
-     * @return void
      */
     public function __invoke(RequestEvent $event): void
     {
