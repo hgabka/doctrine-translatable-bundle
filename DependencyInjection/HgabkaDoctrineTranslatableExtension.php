@@ -2,6 +2,7 @@
 
 namespace Hgabka\Doctrine\TranslatableBundle\DependencyInjection;
 
+use Exception;
 use Hgabka\Doctrine\Translatable\EventListener\TranslatableListener;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -16,7 +17,7 @@ use Symfony\Component\DependencyInjection\Loader;
 class HgabkaDoctrineTranslatableExtension extends Extension
 {
     /**
-     * {@inheritdoc}
+     * @throws Exception
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -35,11 +36,11 @@ class HgabkaDoctrineTranslatableExtension extends Extension
     /**
      * Load the Sonata configuration, if Sonata is installed
      *
-     * @param ContainerBuilder      $container
-     * @param Loader\YamlFileLoader $loader
+     * @throws Exception
      */
     private function loadSonata(ContainerBuilder $container, Loader\YamlFileLoader $loader): void
     {
+        /** @var array<string, class-string> $bundles */
         $bundles = $container->getParameter('kernel.bundles');
 
         if (!isset($bundles['SonataDoctrineORMAdminBundle'])) {

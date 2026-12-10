@@ -23,7 +23,10 @@ class DriverChainCompilerPass implements CompilerPassInterface
     {
         $driver = $container->getDefinition(DriverChain::class);
 
-        foreach ($container->getParameter('doctrine.entity_managers') as $name => $manager) {
+        /** @var array<string, string> $managers */
+        $managers = $container->getParameter('doctrine.entity_managers');
+
+        foreach ($managers as $name => $manager) {
             $adapter = new Definition(
                 'Metadata\\Driver\\DriverInterface',
                 [

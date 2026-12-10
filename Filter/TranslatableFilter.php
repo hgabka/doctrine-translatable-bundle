@@ -4,10 +4,13 @@ namespace Hgabka\Doctrine\TranslatableBundle\Filter;
 
 use Doctrine\ORM\Query\Expr;
 use Hgabka\Doctrine\Translatable\EventListener\TranslatableListener;
+use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
+use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
+use LogicException;
 use OutOfRangeException;
 use Sonata\AdminBundle\Filter\Model\FilterData;
-use Sonata\AdminBundle\Form\Type\Filter\ChoiceType;
 use Sonata\AdminBundle\Form\Type\Operator\StringOperatorType;
+use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\DoctrineORMAdminBundle\Filter\Filter;
 use Sonata\DoctrineORMAdminBundle\Filter\StringFilter;
@@ -38,7 +41,7 @@ class TranslatableFilter extends Filter
     }
 
     /**
-     * {@inheritdoc}
+     * @param ProxyQuery<object> $query
      */
     public function filter(ProxyQueryInterface $query, string $alias, string $field, FilterData $data): void
     {
@@ -52,12 +55,21 @@ class TranslatableFilter extends Filter
             return;
         }
 
-        $type = (int) ($data->getType() ?: StringOperatorType::TYPE_CONTAINS);
+        $type = $data->getType() ?: StringOperatorType::TYPE_CONTAINS;
         $operator = $this->getOperator($type);
 
-        $entities = $query->getRootEntities();
-        $classMetadata = $this->listener->getTranslatableMetadata(current($entities));
+        $entityClass = current($query->getRootEntities());
+        $classMetadata = false === $entityClass ? null : $this->listener->getTranslatableMetadata($entityClass);
+
+        if (!$classMetadata instanceof TranslatableMetadata || !$classMetadata->translations || !$classMetadata->targetEntity) {
+            throw new LogicException(sprintf('"%s" is not a valid translatable entity.', false === $entityClass ? 'unknown' : $entityClass));
+        }
+
         $transMetadata = $this->listener->getTranslatableMetadata($classMetadata->targetEntity);
+
+        if (!$transMetadata instanceof TranslationMetadata || !$transMetadata->locale) {
+            throw new LogicException(sprintf('The translation class of "%s" is not a valid translation entity.', $entityClass));
+        }
 
         // Add inner join
         if (!$this->hasJoin($query, $alias)) {
@@ -104,13 +116,17 @@ class TranslatableFilter extends Filter
         ];
     }
 
-    public function getRenderSettings(): array
+    /**
+     * @return array<string, mixed>
+     */
+    public function getFormOptions(): array
     {
-        return [ChoiceType::class, [
+        return [
             'field_type' => $this->getFieldType(),
             'field_options' => $this->getFieldOptions(),
             'label' => $this->getLabel(),
-        ]];
+            'operator_type' => StringOperatorType::class,
+        ];
     }
 
     /**
@@ -128,6 +144,8 @@ class TranslatableFilter extends Filter
 
     /**
      * Does the query builder have a translation join
+     *
+     * @param ProxyQuery<object> $queryBuilder
      */
     private function hasJoin(ProxyQueryInterface $queryBuilder, string $alias): bool
     {
