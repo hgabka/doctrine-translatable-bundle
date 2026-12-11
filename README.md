@@ -56,3 +56,7 @@ vendor/bin/phpunit
 
 - Típusos driverek, metadata és filter. Javítások: az `XmlDriver` `referenced-column-name` alapértelmezése (`'id'`) egy string cast mögött halott volt; a `FileDriver` dinamikus property-t használt; a `TranslatableFilter` `trim` opcióját figyelmen kívül hagyta; halott `method_exists` ágak.
 - Minimum: `hgabka/doctrine-translatable` ^8.9.4.
+
+## 8.10.0
+
+- Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes, `new` zárójelek nélkül (PHP 8.4), importok a teljes osztálynevek helyett.
