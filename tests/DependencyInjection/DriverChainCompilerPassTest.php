@@ -23,7 +23,7 @@ class DriverChainCompilerPassTest extends TestCase
         ]);
         $container->setDefinition(DriverChain::class, new Definition(DriverChain::class));
 
-        (new DriverChainCompilerPass())->process($container);
+        new DriverChainCompilerPass()->process($container);
 
         $calls = $container->getDefinition(DriverChain::class)->getMethodCalls();
         $this->assertCount(2, $calls);
@@ -45,7 +45,7 @@ class DriverChainCompilerPassTest extends TestCase
         $container->setParameter('doctrine.entity_managers', []);
         $container->setDefinition(DriverChain::class, new Definition(DriverChain::class));
 
-        (new DriverChainCompilerPass())->process($container);
+        new DriverChainCompilerPass()->process($container);
 
         $this->assertSame([], $container->getDefinition(DriverChain::class)->getMethodCalls());
     }

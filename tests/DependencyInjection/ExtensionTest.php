@@ -57,7 +57,7 @@ class ExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
         $container->setParameter('kernel.bundles', $bundles);
-        (new HgabkaDoctrineTranslatableExtension())->load([$config], $container);
+        new HgabkaDoctrineTranslatableExtension()->load([$config], $container);
 
         return $container;
     }
