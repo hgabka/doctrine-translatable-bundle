@@ -76,7 +76,7 @@
         "doctrine/common": "^3.0",
         "doctrine/inflector": "^2.0",
         "doctrine/persistence": "^4.0",
-        "hgabka/doctrine-translatable": "^8.9.4",
+        "hgabka/doctrine-translatable": "^8.10.0",
         "symfony/framework-bundle": "^7.0|^8.0"
     },
     "require-dev": {
