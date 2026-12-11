@@ -16,7 +16,7 @@ class HgabkaDoctrineTranslatableBundleTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new HgabkaDoctrineTranslatableBundle())->build($container);
+        new HgabkaDoctrineTranslatableBundle()->build($container);
 
         $classes = array_map('get_class', $container->getCompilerPassConfig()->getBeforeOptimizationPasses());
         $this->assertContains(DriverChainCompilerPass::class, $classes);
