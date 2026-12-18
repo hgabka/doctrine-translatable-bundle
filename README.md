@@ -41,7 +41,7 @@ hgabka_doctrine_translatable:
 - **`EventListener\LocaleListener`** – `kernel.request` (prioritás: 10) eseményen a `TranslatableListener::setCurrentLocale()`-t a request nyelvére állítja.
 - **`Filter\TranslatableFilter`** – Sonata Admin szűrő (`translatable` alias, a `Resources/config/sonata.yaml`-ban van regisztrálva) fordított mezők szerinti kereséshez: az aktuális nyelvű translation-re joinol (`trans` alias), és `LIKE`/`=`/`<>` operátorokkal szűr.
 
-Az entitások definiálásához lásd a [`doctrine-translatable` README-t](../doctrine-translatable/README.md); a `translate($locale)` kényelmi metódust adó trait a `hgabka/utils-bundle`-ben van (`Hgabka\UtilsBundle\Traits\TranslatableTrait`).
+Az entitások definiálásához lásd a [`doctrine-translatable` README-t](../doctrine-translatable/README.md); a `translate($locale)` kényelmi metódust adó trait a `hgabka/utils-bundle`-ben van (`Hgabka\UtilsBundle\Traits\TranslatableTrait`). A traitek sablonok: a fordítható entitás `@use TranslatableTrait<MyTranslation>` doc-ban és `Collection` típusú, a konstruktorban inicializált `$translations` property-vel, a fordítás oldalán a `$translatable` a konkrét entitás típusú (`?MyEntity`, `@use TranslationTrait<MyEntity>`), lásd a `tests/Fixtures` mintát.
 
 ## Tesztek
 
@@ -60,3 +60,7 @@ vendor/bin/phpunit
 ## 8.10.0
 
 - Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes, `new` zárójelek nélkül (PHP 8.4), importok a teljes osztálynevek helyett.
+
+## 8.10.1
+
+- Minimum: `hgabka/doctrine-translatable` ^8.11.0 (generikus interfészek és trait-ek). A tesztfixture-ök és a README az új mintát mutatják (`@use`, `Collection $translations`, konkrét `$translatable` típus).
