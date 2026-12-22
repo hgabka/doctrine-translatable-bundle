@@ -4,10 +4,13 @@ namespace Hgabka\Doctrine\TranslatableBundle\Filter;
 
 use Doctrine\ORM\Query\Expr;
 use Hgabka\Doctrine\Translatable\EventListener\TranslatableListener;
+use Hgabka\Doctrine\Translatable\Mapping\MappingException;
 use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
+use InvalidArgumentException;
 use LogicException;
 use OutOfRangeException;
+use ReflectionException;
 use Sonata\AdminBundle\Filter\Model\FilterData;
 use Sonata\AdminBundle\Form\Type\Operator\StringOperatorType;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
@@ -42,6 +45,11 @@ class TranslatableFilter extends Filter
 
     /**
      * @param ProxyQuery<object> $query
+     *
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws MappingException
+     * @throws ReflectionException
      */
     public function filter(ProxyQueryInterface $query, string $alias, string $field, FilterData $data): void
     {
@@ -164,6 +172,9 @@ class TranslatableFilter extends Filter
         return false;
     }
 
+    /**
+     * @throws OutOfRangeException
+     */
     private function getOperator(int $type): string
     {
         if (!isset(self::CHOICES[$type])) {

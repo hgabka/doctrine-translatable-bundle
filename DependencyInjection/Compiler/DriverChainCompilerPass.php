@@ -7,6 +7,9 @@ use Metadata\Driver\DriverChain;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\DependencyInjection\Reference;
 
 /**
@@ -14,10 +17,14 @@ use Symfony\Component\DependencyInjection\Reference;
  *
  * @author Sander Marechal
  */
-class DriverChainCompilerPass implements CompilerPassInterface
+readonly class DriverChainCompilerPass implements CompilerPassInterface
 {
     /**
      * {@inheritDoc}
+     *
+     * @throws InvalidArgumentException
+     * @throws ParameterNotFoundException
+     * @throws ServiceNotFoundException
      */
     public function process(ContainerBuilder $container): void
     {
