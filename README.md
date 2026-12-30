@@ -1,6 +1,6 @@
 # hgabka/doctrine-translatable-bundle
 
-Symfony bundle a [`hgabka/doctrine-translatable`](../doctrine-translatable) Doctrine kiegészítéshez: beköti a `TranslatableListener`-t, a `jms/metadata` driver láncot, és a kérés nyelvét automatikusan átadja a listenernek.
+Symfony bundle a [`hgabka/doctrine-translatable`](https://github.com/hgabka/doctrine-translatable) Doctrine kiegészítéshez: beköti a `TranslatableListener`-t, a `jms/metadata` driver láncot, és a kérés nyelvét automatikusan átadja a listenernek.
 
 ## Telepítés
 
@@ -41,7 +41,7 @@ hgabka_doctrine_translatable:
 - **`EventListener\LocaleListener`** – `kernel.request` (prioritás: 10) eseményen a `TranslatableListener::setCurrentLocale()`-t a request nyelvére állítja.
 - **`Filter\TranslatableFilter`** – Sonata Admin szűrő (`translatable` alias, a `Resources/config/sonata.yaml`-ban van regisztrálva) fordított mezők szerinti kereséshez: az aktuális nyelvű translation-re joinol (`trans` alias), és `LIKE`/`=`/`<>` operátorokkal szűr.
 
-Az entitások definiálásához lásd a [`doctrine-translatable` README-t](../doctrine-translatable/README.md); a `translate($locale)` kényelmi metódust adó trait a `hgabka/utils-bundle`-ben van (`Hgabka\UtilsBundle\Traits\TranslatableTrait`). A traitek sablonok: a fordítható entitás `@use TranslatableTrait<MyTranslation>` doc-ban és `Collection` típusú, a konstruktorban inicializált `$translations` property-vel, a fordítás oldalán a `$translatable` a konkrét entitás típusú (`?MyEntity`, `@use TranslationTrait<MyEntity>`), lásd a `tests/Fixtures` mintát.
+Az entitások definiálásához lásd a [`doctrine-translatable` README-t](https://github.com/hgabka/doctrine-translatable#readme); a `translate($locale)` kényelmi metódust adó trait a `hgabka/utils-bundle`-ben van (`Hgabka\UtilsBundle\Traits\TranslatableTrait`). A traitek sablonok: a fordítható entitás `@use TranslatableTrait<MyTranslation>` doc-ban és `Collection` típusú, a konstruktorban inicializált `$translations` property-vel, a fordítás oldalán a `$translatable` a konkrét entitás típusú (`?MyEntity`, `@use TranslationTrait<MyEntity>`), lásd a `tests/Fixtures` mintát.
 
 ## Tesztek
 
